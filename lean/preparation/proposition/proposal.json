@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the ordinary formal power series over $\\mathbb Z$ specified by",
+      "id": "integer-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ, PowerSeries.constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $A^{\\circ 0}(x)=x$ and $A^{\\circ(k+1)}(x)=A^{\\circ k}(A(x))$ for $k\\ge 0$.",
+      "id": "composition",
+      "lean_fragment": "noncomputable def A378576.iterate (A : PowerSeries ℤ) : ℕ → PowerSeries ℤ\n  | 0 => PowerSeries.X\n  | k + 1 => (A378576.iterate A k).subst A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the ordinary formal power series over $\\mathbb Z$ specified by\n$$A(x)=x+xA^{\\circ 6}(x).$$",
+      "id": "fixed-point",
+      "lean_fragment": "A = PowerSeries.X + PowerSeries.X * A378576.iterate A 6 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series has zero degree-zero coefficient, $A(0)=0$, and $a(n)=[x^n]A(x)$ is the ordinary coefficient. The product by $x$ in the defining equation is formal series multiplication.",
+      "id": "normalization-and-coefficients",
+      "lean_fragment": "∀ A : PowerSeries ℤ, PowerSeries.constantCoeff A = 0 →\n    A = PowerSeries.X + PowerSeries.X * A378576.iterate A 6 →\n    ∀ n : ℕ, 1 ≤ n → PowerSeries.coeff n A % 5 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)\\equiv 1\\pmod{5}\\qquad\\text{for every integer }n\\ge 1.$$",
+      "id": "positive-index-congruence",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → PowerSeries.coeff n A % 5 = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4cf8cd849118ccee35122b20f0051a9691293fbf",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the positive-degree congruence for every integer formal series satisfying the normalized equation. The fixed TrureTuring uniqueness and congruence declarations identify and prove the same assertion.",
+      "credit": "Paul D. Hanna is the author of OEIS A378576, whose sole COMMENTS line states the conjecture. December 1, 2024 is the entry’s author date. The formal solution is credited separately to TrureTuring at its fixed revision.",
+      "motivation": "OEIS A378576 asks whether the shift under the sixth self-composition forces every positive-degree coefficient to have remainder one modulo five.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the ordinary formal power series over $\\mathbb Z$ specified by\n$$A(x)=x+xA^{\\circ 6}(x).$$\nHere $A^{\\circ 0}(x)=x$ and $A^{\\circ(k+1)}(x)=A^{\\circ k}(A(x))$ for $k\\ge 0$. Hanna conjectured that\n$$a(n)\\equiv 1\\pmod{5}\\qquad\\text{for every integer }n\\ge 1.$$",
+      "title": "Hanna’s modulo 5 conjecture for OEIS A378576"
+    },
+    "zh": {
+      "contribution": "Lean 将猜想写成对所有满足零常数项及定义方程的整系数形式幂级数成立的同余。固定的 TrureTuring 唯一性声明和同余声明对应并证明这一命题。",
+      "credit": "原题见 Paul D. Hanna 撰写的 OEIS A378576 条目，AUTHOR 栏署期 2024 年 12 月 1 日。同余猜想见 COMMENTS 栏，后续形式化解答单独归功于固定提交中的 TrureTuring 声明。",
+      "motivation": "OEIS A378576 的生成级数在六次自复合后产生一次下标平移。原题问它的每个正次数系数模五是否余一。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 是由下式确定的整系数普通形式幂级数。\n$$A(x)=x+xA^{\\circ 6}(x).$$\n这里 $A^{\\circ 0}(x)=x$，且对 $k\\ge 0$，定义 $A^{\\circ(k+1)}(x)=A^{\\circ k}(A(x))$。Hanna 猜想对每个正整数 $n$ 都有\n$$a(n)\\equiv 1\\pmod{5}.$$",
+      "title": "Hanna 的 OEIS A378576 模 5 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114546-42B0-oeis-a378576-shifted-iterate-fixed-point-mod-five",
+  "review_scope": {
+    "boundary_cases": "At count zero the compositional iterate is the identity X. Degree zero is used for the normalization and excluded from the congruence. Degree one is included in the congruence.",
+    "correspondence": {
+      "conclusion": "For each positive degree n the coefficient of A has integer remainder one modulo five, which is equivalent to congruence to one because five is positive.",
+      "correspondence": "The original series is the unique normalized solution of the defining equation. The fixed upstream generating_equation supplies a witness and generating_unique identifies any admissible A with it, so quantifying over all such A preserves the original scope.",
+      "definitions": "PowerSeries ℤ represents ordinary integer formal series. The iterate starts at PowerSeries.X and substitutes A on the right at each step. PowerSeries.coeff extracts the ordinary coefficient.",
+      "hypotheses": "The implications assume a vanishing constant coefficient and the equality A = X + X * iterate A 6. The latter has a formal series product by X. The coefficient index satisfies 1 ≤ n.",
+      "reviewer": "site-review-rljIJhy4o4NASrzUCDIKy470rySJVK5J1x2KIQgwT20",
+      "scope": "This is the positive statement in the sole A378576 conjecture and covers every positive degree. A378575 is a separate fifth-iterate modulo-four problem. The general coefficient recurrence printed in FORMULA makes no further conjecture.",
+      "source_statement": "OEIS A378576 COMMENTS poses remainder one modulo five at every index starting at one. FORMULA preamble and (1) specify the ordinary generating series and its sixth-iterate equation."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib power series substitution. The fixed upstream generating_equation and generating_unique support the reading of the normalized series, and hanna_conjecture_six is the separate formal solution.",
+    "domains": "The series coefficients and modulo operation are over the integers. Composition counts and coefficient degrees are natural numbers. Natural n with 1 ≤ n indexes exactly the source’s positive integers.",
+    "nonvacuity": "The fixed generating_equation at r = 6 supplies a series with zero constant coefficient and the required equation. Its degree-one coefficient is one, and the domain of positive indices contains one.",
+    "preparer": "site-publication-4cf8cd849118ccee35122b20f0051a9691293fbf",
+    "reviewer": "site-review-rljIJhy4o4NASrzUCDIKy470rySJVK5J1x2KIQgwT20",
+    "source_sha256": "e7fd089d30d3012cd68eb5b99088f0de4f80a5b3ac597e23c0d13151dd08192c",
+    "target_digest": "2e80ed3818f51c7a1d3b86cb44363801c82c20afbf09ad5fc307a67262d471d7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A378576, sole COMMENTS line, “Conjecture: a(n) == 1 (mod 5) for n >= 1.” The FORMULA preamble and (1) specify the ordinary generating series and its defining equation. OFFSET starts at 1.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited for the conjecture in OEIS A378576. TrureTuring formalized the full positive-index congruence in hanna_conjecture_six at the cited revision. Its generating_unique theorem connects the OEIS generating equation to the upstream coefficient sequence.",
+    "revision": "4cf8cd849118ccee35122b20f0051a9691293fbf",
+    "sha256": "e7fd089d30d3012cd68eb5b99088f0de4f80a5b3ac597e23c0d13151dd08192c"
+  },
+  "source_digest": "e7fd089d30d3012cd68eb5b99088f0de4f80a5b3ac597e23c0d13151dd08192c",
+  "sources": {
+    "README.md": {
+      "sha256": "e7fd089d30d3012cd68eb5b99088f0de4f80a5b3ac597e23c0d13151dd08192c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\n/-- Compositional iteration, starting with the identity series. -/\nnoncomputable def A378576.iterate (A : PowerSeries ℤ) : ℕ → PowerSeries ℤ\n  | 0 => PowerSeries.X\n  | k + 1 => (A378576.iterate A k).subst A\n\n/-- Hanna's coefficient congruence in OEIS A378576. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ, PowerSeries.constantCoeff A = 0 →\n    A = PowerSeries.X + PowerSeries.X * A378576.iterate A 6 →\n    ∀ n : ℕ, 1 ≤ n → PowerSeries.coeff n A % 5 = 1\n",
+    "state": "preparing",
+    "target_digest": "2e80ed3818f51c7a1d3b86cb44363801c82c20afbf09ad5fc307a67262d471d7"
+  },
+  "target_id": "proposition"
+}
