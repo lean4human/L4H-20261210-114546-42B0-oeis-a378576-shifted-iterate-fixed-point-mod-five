@@ -24,6 +24,30 @@
           "value": "此同余确定了整个普通生成函数在 $(\\mathbb Z/5\\mathbb Z)[[x]]$ 中的模 5 化简结果，即 $x/(1-x)$。"
         }
       },
+      "review": {
+        "boundary_cases": "At count zero the compositional iterate is the identity X. Degree zero is used for the normalization and excluded from the congruence. Degree one is included in the congruence.",
+        "correspondence": {
+          "conclusion": "For each positive degree n the coefficient of A has integer remainder one modulo five, which is equivalent to congruence to one because five is positive.",
+          "correspondence": "The original series is the unique normalized solution of the defining equation. The fixed upstream generating_equation supplies a witness and generating_unique identifies any admissible A with it, so quantifying over all such A preserves the original scope.",
+          "definitions": "PowerSeries ℤ represents ordinary integer formal series. The iterate starts at PowerSeries.X and substitutes A on the right at each step. PowerSeries.coeff extracts the ordinary coefficient.",
+          "hypotheses": "The implications assume a vanishing constant coefficient and the equality A = X + X * iterate A 6. The latter has a formal series product by X. The coefficient index satisfies 1 ≤ n.",
+          "reviewer": "site-review-rljIJhy4o4NASrzUCDIKy470rySJVK5J1x2KIQgwT20",
+          "scope": "This is the positive statement in the sole A378576 conjecture and covers every positive degree. A378575 is a separate fifth-iterate modulo-four problem. The general coefficient recurrence printed in FORMULA makes no further conjecture.",
+          "source_statement": "OEIS A378576 COMMENTS poses remainder one modulo five at every index starting at one. FORMULA preamble and (1) specify the ordinary generating series and its sixth-iterate equation."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib power series substitution. The fixed upstream generating_equation and generating_unique support the reading of the normalized series, and hanna_conjecture_six is the separate formal solution.",
+        "domains": "The series coefficients and modulo operation are over the integers. Composition counts and coefficient degrees are natural numbers. Natural n with 1 ≤ n indexes exactly the source’s positive integers.",
+        "evidence": {
+          "audit_sha256": "6a5dac6b4796575c04f030802cd89fd0a2ae20bc08ab911f3ce87db0692b96ca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d865c1456d3be1e6befddcedb20e88eae35f5a2f24ac9d978b57691e2fa1b2c2"
+        },
+        "nonvacuity": "The fixed generating_equation at r = 6 supplies a series with zero constant coefficient and the required equation. Its degree-one coefficient is one, and the domain of positive indices contains one.",
+        "preparer": "site-publication-4cf8cd849118ccee35122b20f0051a9691293fbf",
+        "reviewer": "site-review-rljIJhy4o4NASrzUCDIKy470rySJVK5J1x2KIQgwT20",
+        "source_sha256": "e7fd089d30d3012cd68eb5b99088f0de4f80a5b3ac597e23c0d13151dd08192c",
+        "target_digest": "2e80ed3818f51c7a1d3b86cb44363801c82c20afbf09ad5fc307a67262d471d7"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "4cf8cd849118ccee35122b20f0051a9691293fbf",
         "sha256": "e7fd089d30d3012cd68eb5b99088f0de4f80a5b3ac597e23c0d13151dd08192c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2e80ed3818f51c7a1d3b86cb44363801c82c20afbf09ad5fc307a67262d471d7"
     }
   }

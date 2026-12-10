@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is fixed at zero by the ordinary sum, and the first term in that sum has degree one.",
+      "clause": "integer-series",
+      "conclusion": "The coefficient conclusion is about the selected integer series itself, with the positive-degree congruence stated in its own clause.",
+      "definitions": "The OGF uses ordinary coefficients a(n) as the multipliers of x to degree n, so PowerSeries ℤ models the full source series.",
+      "dependencies": "The frozen type and constant coefficient come from Mathlib. The fixed generating_unique identifies every A satisfying the two assumptions with generatingSeries 6.",
+      "hypotheses": "The summation starts at degree one, so the target’s zero constant coefficient is part of the source normalization.",
+      "nonvacuity": "At count six the fixed generating_equation gives an integer formal series with the required zero constant term and defining equality.",
+      "quantifiers": "The target universally quantifies over integer formal series A. The unique normalized solution of the OEIS equation identifies the source’s named series within that domain.",
+      "scope_and_credit": "The integer ordinary series is the one in Hanna’s A378576 FORMULA preamble. The upstream existence and uniqueness declarations provide its Lean identification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero iterate is the degree-one identity X. The successor rule includes k = 0, yielding the first self-composition iterate A.",
+      "clause": "composition",
+      "conclusion": "At count six this recursion supplies the sixth self-composition of A on the right-hand side of the source equation.",
+      "definitions": "The base iterate is X. The successor substitutes A into the preceding iterate, which gives the series for A composed with itself k plus one times.",
+      "dependencies": "The target uses Mathlib PowerSeries.subst. The fixed upstream module also uses the substitution recursion for its imported iterate, as witnessed by iterate_agree and map_iterates.",
+      "hypotheses": "The target restricts A to zero constant coefficient, so substitution into the preceding series represents the usual formal composition.",
+      "nonvacuity": "The normalized series supplied by generating_equation at six has constant coefficient zero and admits every iterate used by the equation.",
+      "quantifiers": "The iterate definition covers every natural composition count k through the two constructor cases.",
+      "scope_and_credit": "The composition convention is in A378576 FORMULA preamble. The frozen notation makes explicit the distinction between self-composition and the ordinary product by X.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The x factor shifts degrees by one and contributes nothing in degree zero. The summand X has coefficient one in degree one.",
+      "clause": "fixed-point",
+      "conclusion": "The target infers the coefficient congruence from the normalized equality in the same direction as the source selection of A.",
+      "definitions": "PowerSeries.X denotes x and X * iterate A 6 represents ordinary multiplication of the sixth self-composition by x.",
+      "dependencies": "The target equation uses formal series addition and multiplication over the integers. The fixed generating_unique applies to precisely its two series assumptions.",
+      "hypotheses": "The equality assumption requires exactly A = X + X * iterate A 6, together with the separately normalized constant coefficient.",
+      "nonvacuity": "The fixed generating_equation at six supplies that exact equality along with zero constant coefficient and linear coefficient one.",
+      "quantifiers": "The equation is an assumption on each integer series A in the universal target, and the iterate count is fixed at six.",
+      "scope_and_credit": "OEIS A378576 FORMULA (1) supplies this sixfold equation. The sibling A378575 FORMULA (1) fixes a different count of five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient vanishes. The degree-one coefficient is included and is forced to be one by the equation and zero constant term.",
+      "clause": "normalization-and-coefficients",
+      "conclusion": "The value reduced modulo five is the degree-n coefficient of the original series determined by the equation.",
+      "definitions": "PowerSeries.constantCoeff A is A(0), and PowerSeries.coeff n A implements the ordinary extraction [x^n]A(x).",
+      "dependencies": "Mathlib provides constantCoeff and coeff. In the upstream canonical series the coefficient is a 6 n by generatingSeries and coeff_mk.",
+      "hypotheses": "The two series assumptions are the zero constant coefficient and the fixed-point equality, and the index hypothesis is 1 ≤ n.",
+      "nonvacuity": "The witness from generating_equation at six satisfies both series assumptions, while the coefficient at n = 1 lies in the stated domain.",
+      "quantifiers": "The zero constant coefficient condition applies to each candidate A. Coefficient extraction is evaluated at every natural n with 1 ≤ n.",
+      "scope_and_credit": "The OGF in the original FORMULA preamble fixes the coefficient convention. The frozen explanation also specifies formal multiplication by x.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint n = 1 is included and n = 0 is excluded, consistent with the first offset in OEIS and the sum starting at one.",
+      "clause": "positive-index-congruence",
+      "conclusion": "The positive conjecture is remainder one modulo five for the coefficients of A at all admissible degrees.",
+      "definitions": "PowerSeries.coeff n A returns an integer. Remainder one for the positive modulus five is equivalent to integer congruence to one modulo five.",
+      "dependencies": "Generating_unique at six identifies A with generatingSeries 6. Its coefficient at n is a 6 n, which is the integer covered by hanna_conjecture_six.",
+      "hypotheses": "The antecedents are the zero constant coefficient, the specified sixth-iterate equation and positive degree. No further restriction on A or n appears.",
+      "nonvacuity": "Generating_equation at six gives an admissible A and 1 ≤ 1 supplies an admissible index, so the universal implication has a nonempty test domain.",
+      "quantifiers": "For each normalized solution A, every natural n with 1 ≤ n is quantified. This set of degrees corresponds to every positive integer in COMMENTS.",
+      "scope_and_credit": "Hanna’s sole A378576 COMMENTS line states this congruence. TrureTuring’s hanna_conjecture_six is credited separately as the fixed formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d865c1456d3be1e6befddcedb20e88eae35f5a2f24ac9d978b57691e2fa1b2c2",
+  "repository": "lean4human/L4H-20261210-114546-42B0-oeis-a378576-shifted-iterate-fixed-point-mod-five",
+  "reviewer_operation": "site-review-rljIJhy4o4NASrzUCDIKy470rySJVK5J1x2KIQgwT20",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived A378576 COMMENTS contains one conjecture, a(n) == 1 (mod 5) for n >= 1. OFFSET and the FORMULA preamble fix the positive ordinary coefficients and identity iterate. FORMULA (1) gives the sixfold equation, which is used with zero constant coefficient. The frozen target keeps the equation as a hypothesis and the congruence as the positive conclusion. The fixed generating_equation and generating_unique justify treating the source’s specified series as the nonempty class of normalized solutions with exactly one member. The remaining identities, examples, programs and Manyama’s coefficient recurrence do not add a conjectural clause. A378575 is separately numbered and has a different iterate count and modulus.",
+  "source_digest": "e7fd089d30d3012cd68eb5b99088f0de4f80a5b3ac597e23c0d13151dd08192c",
+  "target_id": "proposition"
+}
