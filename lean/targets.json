@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-114546-42B0-oeis-a378576-shifted-iterate-fixed-point-mod-five",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the ordinary formal power series over $\\mathbb Z$ specified by\n$$A(x)=x+xA^{\\circ 6}(x).$$\nHere $A^{\\circ 0}(x)=x$ and $A^{\\circ(k+1)}(x)=A^{\\circ k}(A(x))$ for $k\\ge 0$. Hanna conjectured that\n$$a(n)\\equiv 1\\pmod{5}\\qquad\\text{for every integer }n\\ge 1.$$",
+          "title": "Hanna’s modulo 5 conjecture for OEIS A378576",
+          "value": "The congruence determines the reduction of the entire ordinary generating series in $(\\mathbb Z/5\\mathbb Z)[[x]]$ as $x/(1-x)$."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 是由下式确定的整系数普通形式幂级数。\n$$A(x)=x+xA^{\\circ 6}(x).$$\n这里 $A^{\\circ 0}(x)=x$，且对 $k\\ge 0$，定义 $A^{\\circ(k+1)}(x)=A^{\\circ k}(A(x))$。Hanna 猜想对每个正整数 $n$ 都有\n$$a(n)\\equiv 1\\pmod{5}.$$",
+          "title": "Hanna 的 OEIS A378576 模 5 同余猜想",
+          "value": "此同余确定了整个普通生成函数在 $(\\mathbb Z/5\\mathbb Z)[[x]]$ 中的模 5 化简结果，即 $x/(1-x)$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A378576, sole COMMENTS line, “Conjecture: a(n) == 1 (mod 5) for n >= 1.” The FORMULA preamble and (1) specify the ordinary generating series and its defining equation. OFFSET starts at 1.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited for the conjecture in OEIS A378576. TrureTuring formalized the full positive-index congruence in hanna_conjecture_six at the cited revision. Its generating_unique theorem connects the OEIS generating equation to the upstream coefficient sequence.",
+        "revision": "4cf8cd849118ccee35122b20f0051a9691293fbf",
+        "sha256": "e7fd089d30d3012cd68eb5b99088f0de4f80a5b3ac597e23c0d13151dd08192c"
+      },
+      "state": "preparing",
+      "target_digest": "2e80ed3818f51c7a1d3b86cb44363801c82c20afbf09ad5fc307a67262d471d7"
+    }
+  }
 }
